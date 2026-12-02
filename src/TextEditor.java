@@ -4,7 +4,6 @@ import javax.swing.*;
 
 public class TextEditor implements ActionListener {
     private JFrame mainFrame;
-    private JLabel headerLabel;
     private JLabel statusLabel;
     private JPanel controlPanel;
     private JPanel panel;
@@ -12,7 +11,8 @@ public class TextEditor implements ActionListener {
     private JTextArea ta;
     private int WIDTH = 800;
     private int HEIGHT = 700;
-    private JTextArea textArea;
+    public JTextArea textArea;
+    public JTextField inputArea;
 
     public TextEditor() {
         prepareGUI();
@@ -29,23 +29,31 @@ public class TextEditor implements ActionListener {
         mainFrame.setSize(WIDTH, HEIGHT);
 
         textArea = new JTextArea();
+        textArea.setEditable(false);
+        JScrollPane scrollPane = new JScrollPane(textArea);
+
+        inputArea = new JTextField(20);
 
         panel = new JPanel();
         panel.setLayout(new BorderLayout());
-        panel.add(textArea, BorderLayout.CENTER);
+
+        controlPanel = new JPanel();
+        controlPanel.setLayout(new FlowLayout());
+        controlPanel.add(inputArea);
+
+        statusLabel = new JLabel("", JLabel.CENTER);
+        statusLabel.setSize(350, 100);
+
+        panel.add(controlPanel, BorderLayout.SOUTH);
+        panel.add(scrollPane, BorderLayout.CENTER);
+        textArea.add(statusLabel);
+        mainFrame.add(panel);
 
         mainFrame.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent windowEvent) {
                 System.exit(0);
             }
         });
-
-        controlPanel = new JPanel();
-        controlPanel.setLayout(new FlowLayout());
-
-        panel.add(controlPanel, BorderLayout.SOUTH);
-        panel.add(textArea, BorderLayout.CENTER);
-        mainFrame.add(panel);
 
         mainFrame.setVisible(true);
     }
@@ -77,17 +85,22 @@ public class TextEditor implements ActionListener {
 
     }
 
+    //todo: add functions for buttons
     private class ButtonClickListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
             if (command.equals("Refine")) {
                 statusLabel.setText("Refine Button clicked.");
+
             }
             if (command.equals("Submit")) {
                 statusLabel.setText("Submit Button clicked.");
+
             }
             if (command.equals("Reset")){
                 statusLabel.setText("Reset Button clicked.");
+                textArea.setText("");
+                inputArea.setText("");
             }
         }
     }
