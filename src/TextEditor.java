@@ -1,18 +1,23 @@
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-
+import javax.swing.border.Border;
+//https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html used for scroll plane info
 public class TextEditor implements ActionListener {
     private JFrame mainFrame;
     private JLabel statusLabel;
+    private JLabel headerLabel;
     private JPanel controlPanel;
     private JPanel panel;
+    private JPanel bottomPanel;
     private JMenuItem submit, reset, refine;
     private JTextArea ta;
     private int WIDTH = 800;
     private int HEIGHT = 700;
     public JTextArea textArea;
     public JTextField inputArea;
+    public String user_link;
+    public String user_string;
 
     public TextEditor() {
         prepareGUI();
@@ -30,12 +35,18 @@ public class TextEditor implements ActionListener {
 
         textArea = new JTextArea();
         textArea.setEditable(false);
-        JScrollPane scrollPane = new JScrollPane(textArea);
+        JScrollPane outputscrollPane = new JScrollPane(textArea);
+        outputscrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        outputscrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
 
         inputArea = new JTextField(20);
+        outputscrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        outputscrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
 
         panel = new JPanel();
         panel.setLayout(new BorderLayout());
+
+        headerLabel = new JLabel("Enter New Link: ", JLabel.CENTER);
 
         controlPanel = new JPanel();
         controlPanel.setLayout(new FlowLayout());
@@ -44,8 +55,13 @@ public class TextEditor implements ActionListener {
         statusLabel = new JLabel("", JLabel.CENTER);
         statusLabel.setSize(350, 100);
 
-        panel.add(controlPanel, BorderLayout.SOUTH);
-        panel.add(scrollPane, BorderLayout.CENTER);
+        bottomPanel = new JPanel();
+        bottomPanel.setLayout(new BorderLayout());
+        bottomPanel.add(controlPanel, BorderLayout.CENTER);
+        bottomPanel.add(headerLabel, BorderLayout.NORTH);
+
+        panel.add(bottomPanel, BorderLayout.SOUTH);
+        panel.add(outputscrollPane, BorderLayout.CENTER);
         textArea.add(statusLabel);
         mainFrame.add(panel);
 
@@ -89,18 +105,22 @@ public class TextEditor implements ActionListener {
     private class ButtonClickListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
+            LinkPuller puller = new LinkPuller();
             if (command.equals("Refine")) {
                 statusLabel.setText("Refine Button clicked.");
-
+                puller.htmlRead("", user_string);
             }
             if (command.equals("Submit")) {
                 statusLabel.setText("Submit Button clicked.");
-
+                user_link = inputArea.getText();
+                puller.htmlRead("", user_link);
+                headerLabel.setText("Enter Filter String: ");
             }
             if (command.equals("Reset")){
                 statusLabel.setText("Reset Button clicked.");
                 textArea.setText("");
                 inputArea.setText("");
+                headerLabel.setText("Enter new link: ");
             }
         }
     }

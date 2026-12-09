@@ -2,41 +2,14 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.net.URLConnection;
-import java.util.Scanner;
+
 
 public class LinkPuller {
 
-    public String user_string;
-    public String user_link;
-
-    public static void main(String[] args) {
-
-        LinkPuller getlink = new LinkPuller();
-        getlink.read_inputs();
-        getlink.htmlRead();
-    }
-
-    public void read_inputs(){
-        Scanner myObj = new Scanner(System.in);  // Create a Scanner object
-        System.out.println("User Designated Link: ");
-        user_link = myObj.nextLine();
-        if(programmer_designated_string != ""){
-            System.out.println("Programmer Designated String Filter: " + programmer_designated_string);
-            user_string = programmer_designated_string;
-        } else {
-            System.out.println("User Designated String Filter: ");
-            user_string = myObj.nextLine();  // Read user input
-            System.out.println("User Designated String Filter: " + user_string);
-        }
-        System.out.println("User Designated Link: " + user_link);
-        // Output user input
-    }
-
-    public void htmlRead() {
+    public void htmlRead(String user_string, String user_link) {
 
         try {
             System.out.println();
-            System.out.print("hello \n");
             URL url = new URL(user_link);
             //Takes the plain text string you typed and validates/converts it into an official Java URL object
 
