@@ -1,7 +1,7 @@
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-import javax.swing.border.Border;
+
 //https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html used for scroll plane info
 public class TextEditor implements ActionListener {
     private JFrame mainFrame;
@@ -18,17 +18,31 @@ public class TextEditor implements ActionListener {
     public JTextField inputArea;
     public String user_link;
     public String user_string;
+    public String final_output;
+    public String respond_output;
+    LinkPuller linkpuller = new LinkPuller();
 
     public TextEditor() {
         prepareGUI();
+
     }
 
     public static void main(String[] args) {
         TextEditor swingControlDemo = new TextEditor();
+        swingControlDemo.prepareGUI();
+        swingControlDemo.get_Text();
         swingControlDemo.showEventDemo();
     }
 
-    private void prepareGUI() {
+    public void get_Text(){
+        final_output = linkpuller.link_result;
+        System.out.println("hi");
+        respond_output = linkpuller.Respond_message;
+        System.out.println(respond_output);
+        System.out.println(final_output);
+    }
+
+    public void prepareGUI() {
         mainFrame = new JFrame("Link Puller");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(WIDTH, HEIGHT);
@@ -74,7 +88,7 @@ public class TextEditor implements ActionListener {
         mainFrame.setVisible(true);
     }
 
-    private void showEventDemo() {
+    public void showEventDemo() {
         //headerLabel.setText("Control in action: Button");
 
         JButton refineButton = new JButton("Refine");
@@ -105,16 +119,16 @@ public class TextEditor implements ActionListener {
     private class ButtonClickListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
-            LinkPuller puller = new LinkPuller();
-            if (command.equals("Refine")) {
-                statusLabel.setText("Refine Button clicked.");
-                puller.htmlRead("", user_string);
-            }
             if (command.equals("Submit")) {
                 statusLabel.setText("Submit Button clicked.");
                 user_link = inputArea.getText();
-                puller.htmlRead("", user_link);
+                linkpuller.htmlRead("", user_link);
                 headerLabel.setText("Enter Filter String: ");
+            }
+            if (command.equals("Refine")) {
+                statusLabel.setText("Refine Button clicked.");
+                user_string = inputArea.getText();
+                linkpuller.htmlRead(user_string, user_link);
             }
             if (command.equals("Reset")){
                 statusLabel.setText("Reset Button clicked.");

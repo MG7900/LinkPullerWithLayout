@@ -5,12 +5,17 @@ import java.net.URLConnection;
 
 
 public class LinkPuller {
+    public String Respond_message = "";
+    public StringBuilder link_output = new StringBuilder("");
+    public String link_result = "";
 
     public void htmlRead(String user_string, String user_link) {
 
         try {
             System.out.println();
             URL url = new URL(user_link);
+            System.out.println("User Designated Link: " + user_link);
+            System.out.println("User Designated String: " + user_string);
             //Takes the plain text string you typed and validates/converts it into an official Java URL object
 
             URLConnection urlc = url.openConnection();
@@ -64,10 +69,12 @@ public class LinkPuller {
                         //System.out.println("end_index ！= -1");
                         String new_substring = line.substring(start_index + 6, end_index);
                         if(new_substring.contains(user_string)) {
-                            System.out.println(new_substring);
+                            link_output.append("\n");
+                            link_output.append(new_substring);
                             found_match = true;
                         }
                         x = end_index;
+                        link_result = link_output.toString();
                     } else {
                         break;
                     }
@@ -76,12 +83,12 @@ public class LinkPuller {
             reader.close();
 
             if(!found_match){
-                System.out.println("Uh Oh! No link matched the chosen String!");
+                Respond_message = "Uh Oh! No link matched the chosen String!";
+
             }
 
         } catch(Exception ex) {
-            System.out.println("Invalid Link or connection failed!");
-            System.out.println(ex);
+            Respond_message = "Invalid Link or connection failed!";
 
         }
     }
