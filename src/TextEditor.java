@@ -18,28 +18,17 @@ public class TextEditor implements ActionListener {
     public JTextField inputArea;
     public String user_link;
     public String user_string;
-    public String final_output;
-    public String respond_output;
     LinkPuller linkpuller = new LinkPuller();
 
-    public TextEditor() {
-        prepareGUI();
-
-    }
+//    public TextEditor() {
+//        prepareGUI();
+//
+//    }
 
     public static void main(String[] args) {
         TextEditor swingControlDemo = new TextEditor();
         swingControlDemo.prepareGUI();
-        swingControlDemo.get_Text();
         swingControlDemo.showEventDemo();
-    }
-
-    public void get_Text(){
-        final_output = linkpuller.link_result;
-        System.out.println("hi");
-        respond_output = linkpuller.Respond_message;
-        System.out.println(respond_output);
-        System.out.println(final_output);
     }
 
     public void prepareGUI() {
@@ -120,18 +109,24 @@ public class TextEditor implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
             if (command.equals("Submit")) {
-                statusLabel.setText("Submit Button clicked.");
+                System.out.println("Submit Button clicked.");
                 user_link = inputArea.getText();
-                linkpuller.htmlRead("", user_link);
+                String final_output = linkpuller.htmlRead("", user_link);
                 headerLabel.setText("Enter Filter String: ");
+                textArea.setText(final_output);
             }
+
             if (command.equals("Refine")) {
-                statusLabel.setText("Refine Button clicked.");
+                System.out.println("Refine Button clicked.");
+                textArea.setText("");
                 user_string = inputArea.getText();
-                linkpuller.htmlRead(user_string, user_link);
+                String final_output2 = linkpuller.htmlRead(user_string, user_link);
+                System.out.println(final_output2);
+                textArea.setText(final_output2);
             }
+
             if (command.equals("Reset")){
-                statusLabel.setText("Reset Button clicked.");
+                System.out.println("Reset Button clicked.");
                 textArea.setText("");
                 inputArea.setText("");
                 headerLabel.setText("Enter new link: ");

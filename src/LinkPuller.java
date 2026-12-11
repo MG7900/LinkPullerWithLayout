@@ -3,13 +3,15 @@ import java.io.InputStreamReader;
 import java.net.URL;
 import java.net.URLConnection;
 
-
 public class LinkPuller {
     public String Respond_message = "";
     public StringBuilder link_output = new StringBuilder("");
     public String link_result = "";
 
-    public void htmlRead(String user_string, String user_link) {
+    public String htmlRead(String user_string, String user_link) {
+        link_result = "";
+        link_output = new StringBuilder("");
+        Respond_message = "";
 
         try {
             System.out.println();
@@ -26,35 +28,22 @@ public class LinkPuller {
                     new InputStreamReader(urlc.getInputStream())
             );
             //converts raw bytes into readable text characters, buffers the text so that the program reads it one line at a time
-            System.out.println("Valid Link!");
 
             String line;
             boolean found_match = false;
-            //todo: add sufficient error messages
+            //todo: add sufficient error messages✅
             //todo: add programmer specificed option. e.g. if programmer specified string = blank,✅
 
             while ( (line = reader.readLine()) != null ) {
-                //find if there are multiple https in one line
-                //use the string challenges
                 int end_index = 0;
-//                int link_count = 0;
-//                int count_index_Of = 0;
-//                int index = 0;
-
-                //String href_finder = "href";
-
                 //todo: check filter through multiple lines✅
 
                 for (int x = 0; x < line.length(); x++) {
-                    //System.out.println("start reading indexes");
                     int start_index = line.indexOf("href=", x);
-                    //fix this isssue✅
 
                     if(start_index == -1){
                         break;
                     }
-                    //System.out.println("hi");
-                    //the code DID NOT GET to the "hi" line; ergo, the error lies above
 
                     if(line.charAt(start_index + 5) == '\''){
                         end_index = line.indexOf("'", start_index + 6);
@@ -66,7 +55,6 @@ public class LinkPuller {
                     //todo: add to index the index right after href=, to see it that is single quotes or double quotes, then check end_index accordingly to that✅
 
                     if(end_index != -1){
-                        //System.out.println("end_index ！= -1");
                         String new_substring = line.substring(start_index + 6, end_index);
                         if(new_substring.contains(user_string)) {
                             link_output.append("\n");
@@ -84,12 +72,14 @@ public class LinkPuller {
 
             if(!found_match){
                 Respond_message = "Uh Oh! No link matched the chosen String!";
-
+                return Respond_message;
             }
+
+            return link_result;
 
         } catch(Exception ex) {
             Respond_message = "Invalid Link or connection failed!";
-
+            return Respond_message;
         }
     }
 }
