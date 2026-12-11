@@ -134,3 +134,5 @@ public class TextEditor implements ActionListener {
         }
     }
 }
+
+//todo: consider making partial links whole again
