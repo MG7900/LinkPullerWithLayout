@@ -110,10 +110,14 @@ public class TextEditor implements ActionListener {
             String command = e.getActionCommand();
             if (command.equals("Submit")) {
                 System.out.println("Submit Button clicked.");
-                user_link = inputArea.getText();
-                String final_output = linkpuller.htmlRead("", user_link);
-                headerLabel.setText("Enter Filter String: ");
-                textArea.setText(final_output);
+                if(inputArea.getText() == ""){
+                    textArea.setText("You haven't inputted a link yet!😭");
+                } else {
+                    user_link = inputArea.getText();
+                    String final_output = linkpuller.htmlRead("", user_link);
+                    headerLabel.setText("Enter Filter String: ");
+                    textArea.setText(final_output);
+                }
             }
 
             if (command.equals("Refine")) {
