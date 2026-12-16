@@ -1,6 +1,12 @@
 import java.awt.*;
 import java.awt.event.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.InputStreamReader;
+import java.net.URI;
+import java.nio.Buffer;
 import javax.swing.*;
+import java.io.FileReader;
 
 //https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html used for scroll plane info
 public class TextEditor implements ActionListener {
@@ -19,6 +25,7 @@ public class TextEditor implements ActionListener {
     public String user_link;
     public String user_string;
     LinkPuller linkpuller = new LinkPuller();
+    public String full_link_version;
 
 //    public TextEditor() {
 //        prepareGUI();
@@ -83,18 +90,22 @@ public class TextEditor implements ActionListener {
         JButton refineButton = new JButton("Refine");
         JButton submitButton = new JButton("Submit");
         JButton resetButton = new JButton("Reset");
+        JButton TurnToFullLinkButton = new JButton("Transform Into Full Link");
 
         refineButton.setActionCommand("Refine");
         submitButton.setActionCommand("Submit");
         resetButton.setActionCommand("Reset");
+        TurnToFullLinkButton.setActionCommand("Transform Into Full Link");
 
         refineButton.addActionListener(new ButtonClickListener());
         submitButton.addActionListener(new ButtonClickListener());
         resetButton.addActionListener(new ButtonClickListener());
+        TurnToFullLinkButton.addActionListener(new ButtonClickListener());
 
         controlPanel.add(refineButton);
         controlPanel.add(submitButton);
         controlPanel.add(resetButton);
+        controlPanel.add(TurnToFullLinkButton);
 
         mainFrame.setVisible(true);
     }
@@ -134,6 +145,19 @@ public class TextEditor implements ActionListener {
                 textArea.setText("");
                 inputArea.setText("");
                 headerLabel.setText("Enter new link: ");
+            }
+            if(command.equals("Transform Into Full Link")){
+                System.out.println("Transform Into Full Link");
+                String input_for_Link_transformation = textArea.getText();
+                try(BufferedReader br = new BufferedReader(new FileReader(input_for_Link_transformation))) {
+                    for(String new_line = br.readLine(); new_line != null; new_line = br.readLine()){
+                        //todo: add appropriate stuff here
+                        URI baseURI = URI.create(new_line);
+                        URI full_link = baseURI.resolve("");
+                    }
+                    full_link_version =
+                }
+                System.out.println("Work Done");
             }
         }
     }
