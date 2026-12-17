@@ -1,12 +1,6 @@
 import java.awt.*;
 import java.awt.event.*;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.InputStreamReader;
-import java.net.URI;
-import java.nio.Buffer;
 import javax.swing.*;
-import java.io.FileReader;
 
 //https://docs.oracle.com/javase/8/docs/api/javax/swing/JScrollPane.html used for scroll plane info
 public class TextEditor implements ActionListener {
@@ -16,29 +10,23 @@ public class TextEditor implements ActionListener {
     private JPanel controlPanel;
     private JPanel panel;
     private JPanel bottomPanel;
-    private JMenuItem submit, reset, refine;
-    private JTextArea ta;
     private int WIDTH = 800;
     private int HEIGHT = 700;
-    public JTextArea textArea;
-    public JTextField inputArea;
-    public String user_link;
-    public String user_string;
+    public JTextArea textArea;      //displays pulled links
+    public JTextField inputArea;    //Lets the user type a URL or a filter word
+    public String user_link;        //Stores the Website URL
+    public String user_string;      //Stores the keyword filter
     LinkPuller linkpuller = new LinkPuller();
-    public String full_link_version;
-
-//    public TextEditor() {
-//        prepareGUI();
-//
-//    }
 
     public static void main(String[] args) {
+        //the psvm creates the window and sets up the GUI and buttons
         TextEditor swingControlDemo = new TextEditor();
         swingControlDemo.prepareGUI();
         swingControlDemo.showEventDemo();
     }
 
     public void prepareGUI() {
+        //creates the main window and the non editable scroll box
         mainFrame = new JFrame("Link Puller");
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(WIDTH, HEIGHT);
@@ -49,6 +37,7 @@ public class TextEditor implements ActionListener {
         outputscrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         outputscrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
 
+        //setsup the bottom control panel
         inputArea = new JTextField(20);
         outputscrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         outputscrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
@@ -70,6 +59,7 @@ public class TextEditor implements ActionListener {
         bottomPanel.add(controlPanel, BorderLayout.CENTER);
         bottomPanel.add(headerLabel, BorderLayout.NORTH);
 
+        //Assembles all the panels into the main frame and displays it
         panel.add(bottomPanel, BorderLayout.SOUTH);
         panel.add(outputscrollPane, BorderLayout.CENTER);
         textArea.add(statusLabel);
@@ -80,13 +70,13 @@ public class TextEditor implements ActionListener {
                 System.exit(0);
             }
         });
-
         mainFrame.setVisible(true);
     }
 
     public void showEventDemo() {
         //headerLabel.setText("Control in action: Button");
 
+        //creates 4 pressable buttons
         JButton refineButton = new JButton("Refine");
         JButton submitButton = new JButton("Submit");
         JButton resetButton = new JButton("Reset");
@@ -102,6 +92,7 @@ public class TextEditor implements ActionListener {
         resetButton.addActionListener(new ButtonClickListener());
         TurnToFullLinkButton.addActionListener(new ButtonClickListener());
 
+        //adds all buttons to the bottom control bar
         controlPanel.add(refineButton);
         controlPanel.add(submitButton);
         controlPanel.add(resetButton);
@@ -119,6 +110,7 @@ public class TextEditor implements ActionListener {
     private class ButtonClickListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
+            //Takes the user_link and outputs the pulled links from that website
             if (command.equals("Submit")) {
                 System.out.println("Submit Button clicked.");
                 if(inputArea.getText() == ""){
@@ -130,7 +122,7 @@ public class TextEditor implements ActionListener {
                     textArea.setText(final_output);
                 }
             }
-
+            //rescans all the pulled links from user_link website and re-displays the link(s) that matches the filter word
             if (command.equals("Refine")) {
                 System.out.println("Refine Button clicked.");
                 textArea.setText("");
@@ -139,25 +131,33 @@ public class TextEditor implements ActionListener {
                 System.out.println(final_output2);
                 textArea.setText(final_output2);
             }
-
+            // clears both textboxes and resets the inputArea for a new round
             if (command.equals("Reset")){
                 System.out.println("Reset Button clicked.");
                 textArea.setText("");
                 inputArea.setText("");
                 headerLabel.setText("Enter new link: ");
             }
+            //Loops line-by-line of the links in the TextArea to transform them into full links that can be accessible
             if(command.equals("Transform Into Full Link")){
+                //completing the partial links makes every extracted URL standalone, valid, and clickable anywhere
                 System.out.println("Transform Into Full Link");
-                String input_for_Link_transformation = textArea.getText();
-                try(BufferedReader br = new BufferedReader(new FileReader(input_for_Link_transformation))) {
-                    for(String new_line = br.readLine(); new_line != null; new_line = br.readLine()){
-                        //todo: add appropriate stuff here
-                        URI baseURI = URI.create(new_line);
-                        URI full_link = baseURI.resolve("");
+
+                String full_links_results = "";
+                for(String line: textArea.getText().split("\n")){
+                    if(!line.isEmpty() && !line.startsWith("http")){
+                        if(line.startsWith("//")){
+                            line = "https:" + line;
+                        } else {
+                            line = user_link + line;
+                        }
                     }
-                    full_link_version =
+                    full_links_results += line + "\n";
                 }
+                //replaces the partial links on the screen with full links
                 System.out.println("Work Done");
+                textArea.setText("");
+                textArea.setText(full_links_results);
             }
         }
     }
